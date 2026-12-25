@@ -1,0 +1,457 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">Animated deed relationship graph built from OCR and citation extraction in St. Helena Parish</title>
+  <desc id="desc">Four-stage animation showing how scanned clerk pages pass through glm-ocr, emit structured citations, assemble a directed deed lineage graph for Lot 1 of Section 83 T2S-R4E (1928 to 2026), flag a 346-foot shift on a 1994 partition, and resolve the real parcel footprint.</desc>
+
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="#cbc7bc" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F7A2F" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2F7A2F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2F7A2F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="progGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f5c23"/>
+      <stop offset="60%" stop-color="#2F7A2F"/>
+      <stop offset="100%" stop-color="#56a456"/>
+    </linearGradient>
+
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2F7A2F"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#be123c"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b5e20"/>
+    </marker>
+  </defs>
+
+  <style><![CDATA[
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .scan-beam { animation: scanSweep 12s ease-in-out infinite; }
+    @keyframes scanSweep {
+      0%   { transform: translateY(0px); opacity: 0; }
+      3%   { opacity: 1; }
+      20%  { transform: translateY(258px); opacity: 1; }
+      24%  { transform: translateY(258px); opacity: 0; }
+      100% { transform: translateY(258px); opacity: 0; }
+    }
+
+    .chip-1 { animation: chipPop 12s ease-out infinite; }
+    .chip-2 { animation: chipPop 12s ease-out infinite 0.4s; }
+    .chip-3 { animation: chipPop 12s ease-out infinite 0.8s; }
+    .chip-4 { animation: chipPop 12s ease-out infinite 1.2s; }
+    @keyframes chipPop {
+      0%, 3%   { opacity: 0.4; transform: translateX(-3px); }
+      9%, 88%  { opacity: 1; transform: translateX(0px); }
+      95%, 100% { opacity: 0.4; }
+    }
+
+    .ray { stroke-dasharray: 420; animation: rayDraw 12s ease-out infinite; }
+    @keyframes rayDraw {
+      0%, 10% { stroke-dashoffset: 420; opacity: 0; }
+      20%     { stroke-dashoffset: 0; opacity: 0.72; }
+      30%     { stroke-dashoffset: 0; opacity: 0.35; }
+      88%     { stroke-dashoffset: 0; opacity: 0.28; }
+      95%, 100% { stroke-dashoffset: 420; opacity: 0; }
+    }
+
+    .n1 { animation: nodeIn1 12s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 350px 214px; }
+    .n2 { animation: nodeIn2 12s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 350px 395px; }
+    .n3 { animation: nodeIn3 12s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 554px 482px; }
+    .n4 { animation: nodeIn4 12s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 554px 292px; }
+    .n5 { animation: nodeIn5 12s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 758px 210px; }
+    .n6 { animation: nodeIn6 12s cubic-bezier(.22,1,.36,1) infinite; transform-origin: 758px 412px; }
+    @keyframes nodeIn1 { 0%, 10% { opacity: 0.42; transform: scale(0.97); } 16%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0.42; } }
+    @keyframes nodeIn2 { 0%, 15% { opacity: 0.38; transform: scale(0.97); } 21%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0.38; } }
+    @keyframes nodeIn3 { 0%, 22% { opacity: 0.35; transform: scale(0.97); } 28%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0.35; } }
+    @keyframes nodeIn4 { 0%, 26% { opacity: 0.35; transform: scale(0.97); } 32%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0.35; } }
+    @keyframes nodeIn5 { 0%, 33% { opacity: 0.35; transform: scale(0.97); } 39%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0.35; } }
+    @keyframes nodeIn6 { 0%, 40% { opacity: 0.35; transform: scale(0.97); } 46%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0.35; } }
+
+    .e1 { stroke-dasharray: 220; animation: edgeD1 12s ease-out infinite; }
+    .e2 { stroke-dasharray: 260; animation: edgeD2 12s ease-out infinite; }
+    .e3 { stroke-dasharray: 220; animation: edgeD3 12s ease-out infinite; }
+    .e4 { stroke-dasharray: 220; animation: edgeD4 12s ease-out infinite; }
+    .e5 { stroke-dasharray: 220; animation: edgeD5 12s ease-out infinite; }
+    .e6 { stroke-dasharray: 240; animation: edgeD6 12s ease-out infinite; }
+    .e7 { stroke-dasharray: 420; animation: edgeD7 12s ease-out infinite; }
+    @keyframes edgeD1 { 0%, 22% { stroke-dashoffset: 220; opacity: 0.15; } 30%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 220; opacity: 0.15; } }
+    @keyframes edgeD2 { 0%, 29% { stroke-dashoffset: 260; opacity: 0.15; } 37%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 260; opacity: 0.15; } }
+    @keyframes edgeD3 { 0%, 35% { stroke-dashoffset: 220; opacity: 0.15; } 43%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 220; opacity: 0.15; } }
+    @keyframes edgeD4 { 0%, 38% { stroke-dashoffset: 220; opacity: 0.15; } 46%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 220; opacity: 0.15; } }
+    @keyframes edgeD5 { 0%, 45% { stroke-dashoffset: 220; opacity: 0.15; } 53%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 220; opacity: 0.15; } }
+    @keyframes edgeD6 { 0%, 51% { stroke-dashoffset: 240; opacity: 0.15; } 59%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 240; opacity: 0.15; } }
+    @keyframes edgeD7 { 0%, 58% { stroke-dashoffset: 420; opacity: 0.15; } 67%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 420; opacity: 0.15; } }
+
+    .elbl-early { animation: lblIn 12s ease-out infinite; }
+    .elbl-mid   { animation: lblInMid 12s ease-out infinite; }
+    .elbl-late  { animation: lblInLate 12s ease-out infinite; }
+    @keyframes lblIn     { 0%, 31% { opacity: 0.15; } 38%, 90% { opacity: 1; } 96%, 100% { opacity: 0.15; } }
+    @keyframes lblInMid  { 0%, 46% { opacity: 0.15; } 53%, 90% { opacity: 1; } 96%, 100% { opacity: 0.15; } }
+    @keyframes lblInLate { 0%, 60% { opacity: 0.15; } 67%, 90% { opacity: 1; } 96%, 100% { opacity: 0.15; } }
+
+    .fp-rem  { animation: fpIn1 12s ease-out infinite; }
+    .fp-t1   { animation: fpIn2 12s ease-out infinite; }
+    .fp-a, .fp-b, .fp-c { animation: fpIn3 12s ease-out infinite; }
+    .fp-dotd { animation: fpIn4 12s ease-out infinite; }
+    @keyframes fpIn1 { 0%, 58% { opacity: 0.25; } 64%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+    @keyframes fpIn2 { 0%, 62% { opacity: 0.25; } 68%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+    @keyframes fpIn3 { 0%, 66% { opacity: 0.25; } 73%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+    @keyframes fpIn4 { 0%, 70% { opacity: 0.25; } 76%, 90% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+
+    .badge-warn { animation: warnPulse 12s ease-in-out infinite; }
+    @keyframes warnPulse {
+      0%, 50% { opacity: 0.55; }
+      57%, 72% { opacity: 1; }
+      80%, 90% { opacity: 0.90; }
+      96%, 100% { opacity: 0.55; }
+    }
+
+    .prog-bar { transform-origin: 28px 616px; animation: progFill 12s linear infinite; }
+    @keyframes progFill {
+      0%   { transform: scaleX(0.02); }
+      90%  { transform: scaleX(1.0); }
+      96%  { transform: scaleX(1.0); opacity: 0.3; }
+      100% { transform: scaleX(0.02); opacity: 1; }
+    }
+
+    .p1 { animation: phaseHi1 12s linear infinite; }
+    .p2 { animation: phaseHi2 12s linear infinite; }
+    .p3 { animation: phaseHi3 12s linear infinite; }
+    .p4 { animation: phaseHi4 12s linear infinite; }
+    @keyframes phaseHi1 { 0%, 24% { fill: #2F7A2F; } 25%, 100% { fill: #64748b; } }
+    @keyframes phaseHi2 { 0%, 23% { fill: #64748b; } 24%, 49% { fill: #2F7A2F; } 50%, 100% { fill: #64748b; } }
+    @keyframes phaseHi3 { 0%, 48% { fill: #64748b; } 49%, 71% { fill: #2F7A2F; } 72%, 100% { fill: #64748b; } }
+    @keyframes phaseHi4 { 0%, 70% { fill: #64748b; } 71%, 94% { fill: #2F7A2F; } 95%, 100% { fill: #64748b; } }
+
+    .resolve-badge { animation: resIn 12s ease-out infinite; }
+    @keyframes resIn { 0%, 68% { opacity: 0.4; } 75%, 90% { opacity: 1; } 96%, 100% { opacity: 0.4; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scan-beam { display: none; }
+      .chip-1, .chip-2, .chip-3, .chip-4,
+      .n1, .n2, .n3, .n4, .n5, .n6,
+      .elbl-early, .elbl-mid, .elbl-late,
+      .fp-rem, .fp-t1, .fp-a, .fp-b, .fp-c, .fp-dotd,
+      .badge-warn, .resolve-badge { animation: none; opacity: 1; transform: none; }
+      .ray { animation: none; stroke-dashoffset: 0; opacity: 0.35; }
+      .e1, .e2, .e3, .e4, .e5, .e6, .e7 { animation: none; stroke-dashoffset: 0; opacity: 1; }
+      .prog-bar { animation: none; transform: scaleX(1); }
+      .p1, .p2, .p3, .p4 { animation: none; fill: #2F7A2F; }
+    }
+  ]]></style>
+
+  <!-- Unified #f5f4f0 Background -->
+  <rect width="1120" height="660" rx="14" fill="#f5f4f0"/>
+  <rect width="1120" height="660" rx="14" fill="url(#dotgrid)"/>
+  <rect x="0.75" y="0.75" width="1118.5" height="658.5" rx="13.5" fill="none" stroke="#d8d5cc" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g>
+    <rect x="28" y="24" width="10" height="10" rx="2" fill="#2F7A2F"/>
+    <text x="46" y="33" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="#2F7A2F">STAGE 1 · OCR &amp; DEED RELATIONSHIP GRAPH</text>
+    <text x="28" y="64" class="sans" font-size="24" font-weight="800" fill="#1f2833">How Scanned Deeds Assemble Into a Lineage Graph</text>
+    <text x="28" y="86" class="sans" font-size="13.5" fill="#5a6572">Real citation chain: Lot 1, Section 83, T2S-R4E · St. Helena Parish, LA · 1928–2026</text>
+
+    <rect x="752" y="28" width="340" height="54" rx="10" fill="#ffffff" stroke="#d1cec4" stroke-width="1.2"/>
+    <text x="770" y="50" class="mono" font-size="11.8" font-weight="700" fill="#1f2833">5,971 deeds OCR'd · glm-ocr</text>
+    <text x="770" y="69" class="mono" font-size="9.8" fill="#5a6572">3,527 cite B/P · 3,752 cite plat · 727 partition</text>
+  </g>
+
+  <line x1="28" y1="104" x2="1092" y2="104" stroke="#dcd9d0" stroke-width="1.2"/>
+
+  <!-- Column headers -->
+  <text x="28" y="128" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.0" fill="#5a6572">1 · CLERK PAGES &amp; TOKENS</text>
+  <text x="272" y="128" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.0" fill="#5a6572">2 · DIRECTED LINEAGE GRAPH (REAL BOOK/PAGE CITATIONS)</text>
+  <text x="900" y="128" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.0" fill="#5a6572">3 · RESOLVED FOOTPRINT</text>
+
+  <!-- Vertical dividers -->
+  <line x1="252" y1="118" x2="252" y2="572" stroke="#d8d5cc" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="882" y1="118" x2="882" y2="572" stroke="#d8d5cc" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- LEFT RAIL -->
+  <g>
+    <rect x="28" y="148" width="206" height="278" rx="10" fill="#ffffff" stroke="#d4d1c7" stroke-width="1.2"/>
+
+    <g transform="translate(46, 166)">
+      <rect x="10" y="6" width="160" height="84" rx="4" fill="#e8e5dc" stroke="#cfcbc0" stroke-width="1"/>
+      <rect x="5" y="3" width="160" height="84" rx="4" fill="#efece4" stroke="#d4d0c5" stroke-width="1"/>
+      <rect x="0" y="0" width="160" height="84" rx="4" fill="#fbfaf6" stroke="#c7c3b8" stroke-width="1"/>
+      <text x="10" y="16" class="mono" font-size="8" font-weight="700" fill="#1f2833">CASH DEED · COB 64/385</text>
+      <line x1="10" y1="24" x2="146" y2="24" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="10" y1="32" x2="132" y2="32" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="9" y="37" width="96" height="11" rx="2" fill="#dcfce7" stroke="#2F7A2F" stroke-width="0.6"/>
+      <text x="12" y="45.5" class="mono" font-size="6.8" font-weight="700" fill="#14532d">C. Percy COB 25/169</text>
+      <rect x="9" y="51" width="104" height="11" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="0.6"/>
+      <text x="12" y="59.5" class="mono" font-size="6.8" font-weight="700" fill="#78350f">S 98.75 deg W 24 ch (!)</text>
+      <line x1="10" y1="68" x2="140" y2="68" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="10" y1="75" x2="112" y2="75" stroke="#cbd5e1" stroke-width="2"/>
+    </g>
+
+    <g transform="translate(46, 268)">
+      <rect x="0" y="0" width="160" height="72" rx="4" fill="#f7f5ef" stroke="#c7c3b8" stroke-width="1"/>
+      <text x="10" y="15" class="mono" font-size="8" font-weight="700" fill="#1f2833">PLAT · COB 132/178</text>
+      <polygon points="18,58 76,58 78,24 26,24" fill="#dcfce7" stroke="#2F7A2F" stroke-width="1.2"/>
+      <polygon points="78,58 138,58 142,24 78,24" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+      <text x="48" y="45" text-anchor="middle" class="mono" font-size="7" font-weight="700" fill="#14532d">T1 15.03</text>
+      <text x="110" y="45" text-anchor="middle" class="mono" font-size="7" font-weight="700" fill="#78350f">T2 15.03</text>
+    </g>
+
+    <g transform="translate(46, 354)">
+      <rect x="0" y="0" width="160" height="54" rx="4" fill="#f0f7fc" stroke="#b8cde0" stroke-width="1"/>
+      <text x="10" y="15" class="mono" font-size="8" font-weight="700" fill="#0f172a">DOTD · SP 61-07-21</text>
+      <line x1="10" y1="31" x2="148" y2="31" stroke="#0369a1" stroke-width="2.5"/>
+      <line x1="10" y1="39" x2="148" y2="39" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="10" y="26" class="mono" font-size="6.8" fill="#0c4a6e">Sta 640+34.5 | LA Hwy 10</text>
+    </g>
+
+    <g class="scan-beam">
+      <rect x="34" y="148" width="194" height="22" fill="url(#scanGrad)" opacity="0.55"/>
+      <line x1="34" y1="159" x2="228" y2="159" stroke="#2F7A2F" stroke-width="2.2"/>
+    </g>
+
+    <!-- Extracted Entity Chips -->
+    <text x="28" y="450" class="mono" font-size="9.2" font-weight="700" letter-spacing="0.8" fill="#5a6572">EXTRACTED CITATION KEYS</text>
+    <g class="chip-1">
+      <rect x="28" y="460" width="206" height="22" rx="5" fill="#ecfdf5" stroke="#0f766e" stroke-width="1"/>
+      <text x="38" y="475" class="mono" font-size="9.2" font-weight="700" fill="#115e59">B/P: COB 25/169 (1928)</text>
+    </g>
+    <g class="chip-2">
+      <rect x="28" y="488" width="206" height="22" rx="5" fill="#eef6ee" stroke="#2F7A2F" stroke-width="1"/>
+      <text x="38" y="503" class="mono" font-size="9.2" font-weight="700" fill="#1f5c23">SEC 83 · T2S-R4E · Lot 1</text>
+    </g>
+    <g class="chip-3">
+      <rect x="28" y="516" width="206" height="22" rx="5" fill="#f0f7fc" stroke="#0369a1" stroke-width="1"/>
+      <text x="38" y="531" class="mono" font-size="9.2" font-weight="700" fill="#0c4a6e">ROW: COB 107/115, 108/188</text>
+    </g>
+    <g class="chip-4">
+      <rect x="28" y="544" width="206" height="22" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1"/>
+      <text x="38" y="559" class="mono" font-size="9.2" font-weight="700" fill="#92400e">PLAT: COB 132/178, 158/150</text>
+    </g>
+  </g>
+
+  <!-- Tracer rays routed neatly in gutter -->
+  <g fill="none" stroke-width="1.3" stroke-dasharray="4 3">
+    <path class="ray" d="M 234 471 L 245 471 L 245 214 L 270 214" stroke="#0f766e"/>
+    <path class="ray" d="M 234 499 L 250 499 L 250 395 L 270 395" stroke="#2F7A2F"/>
+    <path class="ray" d="M 234 527 L 255 527 L 255 486 L 474 486" stroke="#0369a1"/>
+    <path class="ray" d="M 234 555 L 260 555 L 260 510 L 444 510 L 444 316 L 474 316" stroke="#b45309"/>
+  </g>
+
+  <!-- TIMELINE RIBBON -->
+  <g>
+    <line x1="286" y1="152" x2="846" y2="152" stroke="#cfcbb9" stroke-width="1.5"/>
+    <circle cx="350" cy="152" r="3.8" fill="#0f766e"/>
+    <text x="350" y="144" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#5a6572">1928–1967</text>
+    <circle cx="554" cy="152" r="3.8" fill="#2F7A2F"/>
+    <text x="554" y="144" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#5a6572">1979–1982</text>
+    <circle cx="758" cy="152" r="3.8" fill="#b45309"/>
+    <text x="758" y="144" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#5a6572">1985–1994</text>
+  </g>
+
+  <!-- EDGES -->
+  <g fill="none" stroke-linecap="round">
+    <path class="e1" d="M 350 250 L 350 350" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <path class="e2" d="M 428 214 C 462 214, 444 274, 474 274" stroke="#b45309" stroke-width="2.3" stroke-dasharray="6 4" marker-end="url(#arr-amber)"/>
+    <path class="e3" d="M 428 386 C 454 386, 448 310, 474 310" stroke="#2F7A2F" stroke-width="2.3" marker-end="url(#arr-green)"/>
+    <path class="e4" d="M 428 418 C 452 418, 446 476, 474 476" stroke="#0369a1" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+    <path class="e5" d="M 632 280 C 660 280, 650 214, 678 214" stroke="#b45309" stroke-width="2.3" marker-end="url(#arr-amber)"/>
+    <path class="e6" d="M 730 250 L 730 368" stroke="#be123c" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arr-rose)"/>
+    <path class="e7" d="M 792 368 C 824 326, 824 286, 792 252" stroke="#1b5e20" stroke-width="2.3" marker-end="url(#arr-emerald)"/>
+
+    <path class="e7" d="M 836 210 C 864 210, 868 236, 898 236" stroke="#1b5e20" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-emerald)"/>
+    <path class="e7" d="M 632 308 L 656 308 L 656 346 L 866 346 L 866 286 L 898 286" stroke="#2F7A2F" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.82" marker-end="url(#arr-green)"/>
+    <path class="e7" d="M 632 486 L 868 486 L 868 338 L 898 338" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85" marker-end="url(#arr-blue)"/>
+  </g>
+
+  <!-- Animated signal pulses -->
+  <circle r="3.6" fill="#0f766e" opacity="0">
+    <animateMotion dur="2.6s" begin="4.5s" repeatCount="indefinite" path="M 350 250 L 350 350"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.6" fill="#d97706" opacity="0">
+    <animateMotion dur="2.8s" begin="5.6s" repeatCount="indefinite" path="M 428 214 C 462 214, 444 274, 474 274"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.8s" begin="5.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.6" fill="#2F7A2F" opacity="0">
+    <animateMotion dur="2.5s" begin="6.8s" repeatCount="indefinite" path="M 632 280 C 660 280, 650 214, 678 214"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.5s" begin="6.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.4" fill="#0369a1" opacity="0">
+    <animateMotion dur="2.8s" begin="6.2s" repeatCount="indefinite" path="M 428 418 C 452 418, 446 476, 474 476"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.8s" begin="6.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- NODES -->
+  <g class="n1">
+    <rect x="272" y="178" width="156" height="72" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect x="272" y="178" width="156" height="20" rx="9" fill="#0f766e"/>
+    <rect x="272" y="188" width="156" height="10" fill="#0f766e"/>
+    <text x="282" y="192" class="mono" font-size="9" font-weight="700" fill="#ecfdf5">1928 · ROOT SURVEY</text>
+    <text x="282" y="216" class="sans" font-size="13" font-weight="700" fill="#1f2833">C. Percy Survey</text>
+    <text x="282" y="233" class="mono" font-size="10" fill="#0f766e">COB 25/169 · Lot 1</text>
+    <text x="282" y="244" class="mono" font-size="9" fill="#5a6572">30.50 ac stated</text>
+  </g>
+
+  <g class="n2">
+    <rect x="272" y="352" width="156" height="86" rx="9" fill="#ffffff" stroke="#2F7A2F" stroke-width="1.6"/>
+    <rect x="272" y="352" width="156" height="20" rx="9" fill="#2F7A2F"/>
+    <rect x="272" y="362" width="156" height="10" fill="#2F7A2F"/>
+    <text x="282" y="366" class="mono" font-size="9" font-weight="700" fill="#f0fdf4">1967 · CASH DEED</text>
+    <text x="282" y="390" class="sans" font-size="13" font-weight="700" fill="#1f2833">Redmond Deed</text>
+    <text x="282" y="406" class="mono" font-size="10" fill="#1f5c23">COB 64/385 · 1/4 int.</text>
+    <rect x="281" y="413" width="138" height="17" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="0.9"/>
+    <text x="350" y="425" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#92400e">! typo: S 98.75 deg W</text>
+  </g>
+
+  <g class="n3">
+    <rect x="476" y="446" width="156" height="72" rx="9" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+    <rect x="476" y="446" width="156" height="20" rx="9" fill="#0369a1"/>
+    <rect x="476" y="456" width="156" height="10" fill="#0369a1"/>
+    <text x="486" y="460" class="mono" font-size="9" font-weight="700" fill="#f0f9ff">1979 · DOTD ROW</text>
+    <text x="486" y="484" class="sans" font-size="13" font-weight="700" fill="#1f2833">LA Hwy 10 Takings</text>
+    <text x="486" y="500" class="mono" font-size="9.3" fill="#0369a1">COB 107/115 &amp; 108/188</text>
+    <text x="486" y="512" class="mono" font-size="8.3" fill="#5a6572">Parcels 5-9 · 5-10 (0.51 ac)</text>
+  </g>
+
+  <g class="n4">
+    <rect x="476" y="252" width="156" height="80" rx="9" fill="#ffffff" stroke="#1b5e20" stroke-width="1.7"/>
+    <rect x="476" y="252" width="156" height="20" rx="9" fill="#1b5e20"/>
+    <rect x="476" y="262" width="156" height="10" fill="#1b5e20"/>
+    <text x="486" y="266" class="mono" font-size="9" font-weight="700" fill="#f0fdf4">1982 · PARTITION</text>
+    <text x="486" y="290" class="sans" font-size="13" font-weight="700" fill="#1f2833">Holland Resurvey</text>
+    <text x="486" y="306" class="mono" font-size="9.6" fill="#1b5e20">COB 132/175–178</text>
+    <text x="486" y="322" class="mono" font-size="9" fill="#5a6572">T1 &amp; T2 · 15.03 ac ea.</text>
+  </g>
+
+  <g class="n5">
+    <rect x="680" y="170" width="156" height="80" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.7"/>
+    <rect x="680" y="170" width="156" height="20" rx="9" fill="#b45309"/>
+    <rect x="680" y="180" width="156" height="10" fill="#b45309"/>
+    <text x="690" y="184" class="mono" font-size="9" font-weight="700" fill="#fffbeb">1985 · SUBDIV PLAT</text>
+    <text x="690" y="208" class="sans" font-size="13" font-weight="700" fill="#1f2833">Lots A, B &amp; C</text>
+    <text x="690" y="224" class="mono" font-size="9.5" fill="#92400e">COB 158/150 · 5.01 ac ea.</text>
+    <text x="690" y="239" class="mono" font-size="9" fill="#5a6572">Fd. 2-1/2" IP Sec 83/14</text>
+  </g>
+
+  <g class="n6">
+    <rect x="680" y="370" width="156" height="84" rx="9" fill="#ffffff" stroke="#be123c" stroke-width="1.7"/>
+    <rect x="680" y="370" width="156" height="20" rx="9" fill="#be123c"/>
+    <rect x="680" y="380" width="156" height="10" fill="#be123c"/>
+    <text x="690" y="384" class="mono" font-size="9" font-weight="700" fill="#fff1f2">1994 · RE-PARTITION</text>
+    <text x="690" y="408" class="sans" font-size="13" font-weight="700" fill="#1f2833">Redmond Heirs</text>
+    <text x="690" y="424" class="mono" font-size="9.6" fill="#9f1239">doc 11177930</text>
+    <g class="badge-warn">
+      <rect x="689" y="431" width="138" height="17" rx="4" fill="#fff1f2" stroke="#be123c" stroke-width="0.9"/>
+      <text x="758" y="443" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#9f1239">superseded by 1985 IP</text>
+    </g>
+  </g>
+
+  <!-- Edge pill labels -->
+  <g class="elbl-early">
+    <rect x="300" y="294" width="100" height="20" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1"/>
+    <text x="350" y="308" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#115e59">cites survey</text>
+
+    <rect x="444" y="182" width="106" height="20" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1"/>
+    <text x="497" y="196" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#92400e">resurvey / fix</text>
+  </g>
+  <g class="elbl-mid">
+    <rect x="434" y="352" width="88" height="19" rx="9.5" fill="#eef6ee" stroke="#2F7A2F" stroke-width="1"/>
+    <text x="478" y="365" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#1f5c23">partition of</text>
+
+    <rect x="380" y="458" width="82" height="19" rx="9.5" fill="#f0f7fc" stroke="#0369a1" stroke-width="1"/>
+    <text x="421" y="471" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#0c4a6e">ROW taking</text>
+
+    <rect x="574" y="182" width="96" height="19" rx="9.5" fill="#fffbeb" stroke="#b45309" stroke-width="1"/>
+    <text x="622" y="195" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#92400e">splits Tract 2</text>
+  </g>
+  <g class="elbl-late">
+    <rect x="668" y="294" width="96" height="20" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="1"/>
+    <text x="716" y="308" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#9f1239">346 ft N shift</text>
+
+    <rect x="780" y="290" width="84" height="30" rx="7" fill="#eef6ee" stroke="#1b5e20" stroke-width="1"/>
+    <text x="822" y="303" text-anchor="middle" class="mono" font-size="8.0" font-weight="700" fill="#14532d">snap back to</text>
+    <text x="822" y="314" text-anchor="middle" class="mono" font-size="8.0" font-weight="700" fill="#14532d">1985 frame</text>
+  </g>
+
+  <!-- Note strip -->
+  <rect x="272" y="534" width="596" height="32" rx="7" fill="#ffffff" stroke="#d4d1c7" stroke-width="1"/>
+  <text x="570" y="554" text-anchor="middle" class="sans" font-size="10.6" fill="#334155">Without the graph, 1967's typo, 1979's road strips, and 1994's shift look like unrelated overlaps.</text>
+
+  <!-- RIGHT RAIL: Real PostGIS mini-map -->
+  <g>
+    <rect x="898" y="148" width="194" height="418" rx="10" fill="#ffffff" stroke="#d4d1c7" stroke-width="1.2"/>
+    <text x="995" y="172" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1f2833">LOT 1 · SEC 83 T2S-R4E</text>
+    <text x="995" y="187" text-anchor="middle" class="mono" font-size="8.8" fill="#5a6572">True EPSG:3452 geometry</text>
+
+    <rect x="906" y="200" width="174" height="162" rx="6" fill="#efece4" stroke="#d1cec4" stroke-width="1"/>
+    <g>
+      <path class="fp-rem" d="M 921.3,267.6 L 922.0,268.0 L 922.8,268.3 L 923.5,268.6 L 924.3,268.9 L 925.0,269.2 L 925.8,269.5 L 926.5,269.8 L 927.3,270.1 L 928.0,270.5 L 928.8,270.8 L 929.5,271.1 L 930.3,271.4 L 931.0,271.7 L 931.8,272.1 L 931.8,271.9 L 932.6,272.2 L 933.3,272.5 L 933.9,272.8 L 934.1,272.8 L 934.8,273.1 L 935.5,273.5 L 936.3,273.8 L 937.1,274.1 L 937.7,274.3 L 937.8,274.4 L 938.6,274.7 L 939.3,275.0 L 940.0,275.3 L 940.8,275.6 L 941.6,275.9 L 942.3,276.3 L 943.1,276.6 L 943.8,276.9 L 944.5,277.2 L 945.2,277.4 L 945.3,277.5 L 946.1,277.8 L 946.8,278.2 L 947.6,278.5 L 948.3,278.8 L 948.9,279.1 L 949.1,279.1 L 949.8,279.4 L 950.6,279.7 L 951.3,280.1 L 952.0,280.4 L 952.8,280.7 L 953.5,281.0 L 954.3,281.3 L 955.0,281.6 L 955.8,281.9 L 956.5,282.3 L 957.3,282.6 L 958.0,282.9 L 958.8,283.2 L 959.5,283.5 L 960.3,283.8 L 961.0,284.1 L 961.8,284.5 L 962.5,284.8 L 963.3,285.1 L 964.0,285.4 L 964.8,285.7 L 965.5,286.0 L 966.3,286.3 L 967.0,286.6 L 967.8,287.0 L 968.5,287.3 L 969.3,287.6 L 970.0,287.9 L 970.8,288.2 L 971.5,288.5 L 972.3,288.8 L 973.0,289.1 L 973.8,289.5 L 974.5,289.8 L 975.3,290.1 L 976.0,290.4 L 976.8,290.7 L 977.5,291.0 L 978.3,291.3 L 979.0,291.6 L 979.8,291.9 L 980.5,292.2 L 981.3,292.5 L 982.0,292.8 L 982.8,293.2 L 983.5,293.5 L 984.3,293.8 L 985.0,294.1 L 985.8,294.4 L 986.5,294.7 L 987.3,295.0 L 988.0,295.3 L 988.8,295.7 L 989.5,296.0 L 990.3,296.3 L 991.0,296.6 L 991.8,296.9 L 992.5,297.2 L 993.3,297.5 L 994.0,297.9 L 994.8,298.2 L 995.5,298.5 L 996.3,298.8 L 997.0,299.1 L 997.8,299.4 L 998.5,299.7 L 999.3,300.1 L 1000.0,300.4 L 1000.8,300.7 L 1001.5,301.0 L 1002.3,301.3 L 1003.0,301.6 L 1003.8,301.9 L 1004.5,302.2 L 1005.3,302.6 L 1006.0,302.9 L 1006.8,303.2 L 1007.5,303.5 L 1008.3,303.8 L 1008.9,304.1 L 1009.0,304.1 L 1009.8,304.4 L 1010.5,304.7 L 1011.3,305.1 L 1012.0,305.4 L 1012.8,305.7 L 1013.5,306.0 L 1014.3,306.3 L 1015.0,306.6 L 1015.8,306.9 L 1016.4,307.2 L 1016.5,307.2 L 1017.3,307.6 L 1018.0,307.9 L 1018.8,308.2 L 1019.5,308.5 L 1020.2,308.8 L 1021.0,309.1 L 1021.7,309.4 L 1022.5,309.7 L 1023.2,310.0 L 1024.0,310.3 L 1024.7,310.6 L 1025.5,310.9 L 1026.3,311.2 L 1027.0,311.6 L 1027.8,311.9 L 1028.5,312.2 L 1029.3,312.5 L 1030.0,312.8 L 1030.8,313.1 L 1031.5,313.4 L 1032.3,313.8 L 1033.0,314.1 L 1033.8,314.4 L 1034.5,314.7 L 1035.3,315.0 L 1036.0,315.3 L 1036.8,315.6 L 1037.5,315.9 L 1038.3,316.3 L 1039.0,316.6 L 1039.8,316.9 L 1040.5,317.2 L 1041.3,317.5 L 1042.0,317.8 L 1042.8,318.1 L 1043.5,318.5 L 1044.3,318.8 L 1045.0,319.1 L 1045.8,319.4 L 1046.5,319.7 L 1047.3,320.0 L 1048.0,320.3 L 1048.8,320.6 L 1049.5,321.0 L 1050.3,321.3 L 1051.0,321.6 L 1051.8,321.9 L 1052.5,322.2 L 1053.3,322.5 L 1054.0,322.8 L 1054.6,323.1 L 1054.6,327.9 L 1002.8,305.4 L 1001.5,304.9 L 995.2,302.6 L 935.6,276.7 L 932.2,274.3 L 924.7,271.0 L 920.9,269.8 L 918.8,268.9 L 919.2,266.8 L 919.7,267.0 L 920.5,267.3 L 921.3,267.6 Z M 927.4,267.9 L 919.7,264.8 L 925.5,238.1 L 930.9,238.1 L 927.4,267.9 Z" fill="#dcfce7" fill-opacity="0.92" stroke="#2F7A2F" stroke-width="0.9" stroke-linejoin="round"/>
+      <path class="fp-t1" d="M 919.7,264.8 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 927.4,267.9 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 930.9,238.1 L 925.5,238.1 L 926.7,232.7 L 1002.0,234.4 L 1001.5,300.3 L 1001.5,300.3 L 1001.5,300.3 L 1001.5,300.3 L 1001.5,300.3 L 1001.5,300.3 L 1001.5,300.3 L 1001.5,300.3 L 1001.0,300.1 L 1000.3,299.8 L 999.5,299.5 L 998.8,299.2 L 998.0,298.9 L 997.3,298.6 L 996.5,298.2 L 995.8,297.9 L 995.0,297.6 L 994.3,297.3 L 993.5,297.0 L 992.8,296.7 L 992.0,296.4 L 991.3,296.1 L 990.5,295.7 L 989.8,295.4 L 989.0,295.1 L 988.3,294.8 L 987.5,294.5 L 986.8,294.2 L 986.0,293.9 L 985.3,293.5 L 984.5,293.2 L 983.8,292.9 L 983.0,292.6 L 982.3,292.3 L 981.5,292.0 L 980.7,291.7 L 980.0,291.4 L 979.2,291.0 L 978.5,290.7 L 977.7,290.4 L 977.0,290.1 L 976.2,289.8 L 975.5,289.5 L 974.7,289.2 L 974.0,288.9 L 973.3,288.6 L 972.5,288.3 L 971.8,288.0 L 971.0,287.6 L 970.3,287.3 L 969.5,287.0 L 968.8,286.7 L 968.0,286.4 L 967.3,286.1 L 966.5,285.8 L 965.8,285.5 L 965.0,285.2 L 964.3,284.8 L 963.5,284.5 L 962.8,284.2 L 962.0,283.9 L 961.3,283.6 L 960.5,283.3 L 959.8,283.0 L 959.0,282.7 L 958.3,282.3 L 957.5,282.0 L 956.8,281.7 L 956.0,281.4 L 955.3,281.1 L 954.5,280.8 L 953.8,280.5 L 953.0,280.1 L 952.3,279.8 L 951.5,279.5 L 950.8,279.2 L 950.1,278.9 L 949.3,278.6 L 949.2,278.5 L 948.6,278.1 L 947.9,277.7 L 947.3,277.2 L 947.3,277.2 L 946.5,276.7 L 945.8,276.2 L 945.7,276.1 L 945.1,275.9 L 944.3,275.6 L 943.6,275.3 L 942.8,275.0 L 942.1,274.6 L 941.3,274.3 L 940.6,274.0 L 939.8,273.7 L 939.1,273.4 L 938.3,273.1 L 938.2,273.0 L 937.6,272.8 L 936.8,272.6 L 936.0,272.4 L 935.2,272.1 L 934.5,271.9 L 934.3,271.9 L 933.7,271.6 L 933.0,271.3 L 932.2,271.0 L 931.5,270.6 L 930.7,270.3 L 930.0,270.0 L 929.2,269.7 L 928.5,269.4 L 927.7,269.1 L 927.0,268.7 L 926.2,268.4 L 925.5,268.1 L 924.7,267.8 L 924.0,267.5 L 923.2,267.2 L 922.5,266.9 L 921.7,266.6 L 921.0,266.2 L 920.2,265.9 L 919.5,265.6 L 919.7,264.8 Z" fill="#a3d8a3" fill-opacity="0.92" stroke="#1b5e20" stroke-width="1.4" stroke-linejoin="round"/>
+      <text class="fp-t1" x="964.7" y="266.4" dy="3.5" text-anchor="middle" fill="#18212b" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">T1</text>
+      <path class="fp-a" d="M 1002.3,301.3 L 1003.0,301.6 L 1003.8,301.9 L 1004.5,302.2 L 1005.3,302.6 L 1006.0,302.9 L 1006.8,303.2 L 1007.5,303.5 L 1008.3,303.8 L 1008.9,304.1 L 1009.0,304.1 L 1009.8,304.4 L 1010.5,304.7 L 1011.3,305.1 L 1012.0,305.4 L 1012.8,305.7 L 1013.5,306.0 L 1014.3,306.3 L 1015.0,306.6 L 1015.8,306.9 L 1016.4,307.2 L 1016.5,307.3 L 1017.3,307.6 L 1018.0,307.9 L 1018.8,308.2 L 1019.5,308.5 L 1020.2,308.8 L 1020.8,309.0 L 1020.8,313.2 L 1001.5,304.9 L 1001.5,301.0 L 1002.3,301.3 Z M 1020.6,307.9 L 1019.9,307.6 L 1019.2,307.3 L 1018.4,307.0 L 1017.7,306.6 L 1016.9,306.3 L 1016.8,306.3 L 1016.8,306.3 L 1016.1,306.0 L 1015.4,305.8 L 1014.6,305.5 L 1013.8,305.2 L 1013.1,304.9 L 1012.3,304.7 L 1011.6,304.4 L 1010.8,304.1 L 1010.0,303.8 L 1009.3,303.6 L 1009.1,303.5 L 1008.5,303.3 L 1007.8,302.9 L 1007.0,302.6 L 1006.3,302.3 L 1005.5,302.0 L 1004.8,301.7 L 1004.0,301.4 L 1003.3,301.1 L 1002.5,300.8 L 1001.8,300.4 L 1001.5,300.3 L 1002.0,234.4 L 1021.4,234.9 L 1020.8,308.0 L 1020.6,307.9 Z" fill="#fde68a" fill-opacity="0.92" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
+      <text class="fp-a" x="1011.4" y="267.6" dy="3.5" text-anchor="middle" fill="#18212b" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">A</text>
+      <path class="fp-b" d="M 1021.7,309.4 L 1022.5,309.7 L 1023.2,310.0 L 1024.0,310.3 L 1024.8,310.6 L 1025.5,310.9 L 1026.3,311.2 L 1027.0,311.6 L 1027.8,311.9 L 1028.5,312.2 L 1029.3,312.5 L 1030.0,312.8 L 1030.8,313.1 L 1031.5,313.4 L 1032.3,313.8 L 1033.0,314.1 L 1033.8,314.4 L 1034.5,314.7 L 1035.3,315.0 L 1036.0,315.3 L 1036.8,315.6 L 1037.5,315.9 L 1038.4,316.3 L 1038.3,320.8 L 1038.0,320.6 L 1037.3,320.3 L 1036.5,320.0 L 1035.8,319.7 L 1035.0,319.4 L 1034.3,319.1 L 1033.5,318.8 L 1033.0,318.5 L 1020.8,313.2 L 1020.8,309.0 L 1021.7,309.4 Z M 1037.9,315.0 L 1037.2,314.7 L 1036.4,314.4 L 1035.7,314.1 L 1034.9,313.8 L 1034.2,313.5 L 1033.4,313.1 L 1032.7,312.8 L 1031.9,312.5 L 1031.2,312.2 L 1030.4,311.9 L 1029.7,311.6 L 1028.9,311.3 L 1028.2,311.0 L 1027.4,310.6 L 1026.6,310.3 L 1025.9,310.0 L 1025.1,309.7 L 1024.4,309.4 L 1023.6,309.1 L 1022.9,308.8 L 1022.1,308.5 L 1021.4,308.2 L 1020.8,308.0 L 1021.4,234.9 L 1038.9,235.3 L 1038.4,315.2 L 1037.9,315.0 Z" fill="#fcd34d" fill-opacity="0.92" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round"/>
+      <text class="fp-b" x="1029.9" y="271.6" dy="3.5" text-anchor="middle" fill="#18212b" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">B</text>
+      <path class="fp-c" d="M 1053.8,327.2 L 1053.0,326.9 L 1052.3,326.6 L 1051.5,326.3 L 1050.8,326.0 L 1050.0,325.7 L 1049.3,325.3 L 1048.5,325.0 L 1047.8,324.7 L 1047.0,324.4 L 1046.3,324.1 L 1045.5,323.8 L 1044.8,323.5 L 1044.0,323.1 L 1043.3,322.8 L 1042.5,322.5 L 1041.8,322.2 L 1041.0,321.9 L 1040.3,321.6 L 1039.5,321.3 L 1038.8,321.0 L 1038.3,320.8 L 1038.4,316.3 L 1039.0,316.6 L 1039.8,316.9 L 1040.5,317.2 L 1041.3,317.5 L 1042.0,317.8 L 1042.8,318.1 L 1043.5,318.5 L 1044.3,318.8 L 1045.0,319.1 L 1045.8,319.4 L 1046.5,319.7 L 1047.3,320.0 L 1048.0,320.3 L 1048.8,320.6 L 1049.5,321.0 L 1050.3,321.3 L 1051.0,321.6 L 1051.8,321.9 L 1052.5,322.2 L 1053.3,322.5 L 1054.0,322.8 L 1054.6,323.1 L 1054.6,327.6 L 1053.8,327.2 Z M 1054.4,321.9 L 1053.7,321.6 L 1052.9,321.3 L 1052.2,321.0 L 1051.4,320.7 L 1050.7,320.3 L 1049.9,320.0 L 1049.2,319.7 L 1048.4,319.4 L 1047.7,319.1 L 1046.9,318.8 L 1046.2,318.5 L 1045.4,318.2 L 1044.7,317.8 L 1043.9,317.5 L 1043.2,317.2 L 1042.4,316.9 L 1041.7,316.6 L 1040.9,316.3 L 1040.2,316.0 L 1039.4,315.6 L 1038.7,315.3 L 1038.4,315.2 L 1038.9,235.3 L 1055.0,235.7 L 1054.6,322.0 L 1054.4,321.9 Z" fill="#fef08a" fill-opacity="0.92" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+      <text class="fp-c" x="1046.7" y="275.5" dy="3.5" text-anchor="middle" fill="#18212b" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">C</text>
+      <path class="fp-dotd" d="M 931.5,270.7 L 932.2,271.0 L 933.0,271.3 L 933.7,271.6 L 934.3,271.9 L 934.5,271.9 L 935.2,272.1 L 936.0,272.4 L 936.8,272.6 L 937.6,272.8 L 938.2,273.0 L 938.3,273.1 L 939.1,273.4 L 939.8,273.7 L 940.6,274.0 L 941.3,274.3 L 942.1,274.7 L 942.8,275.0 L 943.6,275.3 L 944.3,275.6 L 945.1,275.9 L 945.7,276.1 L 945.8,276.2 L 946.5,276.7 L 947.3,277.2 L 947.9,277.7 L 948.6,278.1 L 949.2,278.5 L 949.3,278.6 L 950.1,278.9 L 950.8,279.2 L 951.5,279.5 L 952.3,279.8 L 953.0,280.1 L 953.8,280.5 L 954.5,280.8 L 955.3,281.1 L 956.0,281.4 L 956.8,281.7 L 957.5,282.0 L 958.3,282.3 L 959.0,282.7 L 959.8,283.0 L 960.5,283.3 L 961.3,283.6 L 962.0,283.9 L 962.8,284.2 L 963.5,284.5 L 964.3,284.8 L 965.0,285.2 L 965.8,285.5 L 966.5,285.8 L 967.3,286.1 L 968.0,286.4 L 968.8,286.7 L 969.5,287.0 L 970.3,287.3 L 971.0,287.7 L 971.8,288.0 L 972.5,288.3 L 973.3,288.6 L 974.0,288.9 L 974.7,289.2 L 975.5,289.5 L 976.2,289.8 L 977.0,290.1 L 977.7,290.4 L 978.5,290.7 L 979.2,291.1 L 980.0,291.4 L 980.7,291.7 L 981.5,292.0 L 982.3,292.3 L 983.0,292.6 L 983.8,292.9 L 984.5,293.2 L 985.3,293.5 L 986.0,293.9 L 986.8,294.2 L 987.5,294.5 L 988.3,294.8 L 989.0,295.1 L 989.8,295.4 L 990.5,295.7 L 991.3,296.1 L 992.0,296.4 L 992.8,296.7 L 993.5,297.0 L 994.3,297.3 L 995.0,297.6 L 995.8,297.9 L 996.5,298.2 L 997.3,298.6 L 998.0,298.9 L 998.8,299.2 L 999.5,299.5 L 1000.3,299.8 L 1001.0,300.1 L 1001.8,300.4 L 1002.5,300.8 L 1003.3,301.1 L 1004.0,301.4 L 1004.8,301.7 L 1005.5,302.0 L 1006.3,302.3 L 1007.0,302.6 L 1007.8,302.9 L 1008.5,303.3 L 1009.1,303.5 L 1009.3,303.6 L 1010.0,303.8 L 1010.8,304.1 L 1011.6,304.4 L 1012.3,304.7 L 1013.1,304.9 L 1013.8,305.2 L 1014.6,305.5 L 1015.4,305.8 L 1016.1,306.0 L 1016.8,306.3 L 1016.9,306.3 L 1017.7,306.6 L 1018.4,307.0 L 1019.2,307.3 L 1019.9,307.6 L 1020.6,307.9 L 1021.4,308.2 L 1022.1,308.5 L 1022.9,308.8 L 1023.6,309.1 L 1024.4,309.4 L 1025.1,309.7 L 1025.9,310.0 L 1026.6,310.3 L 1027.4,310.6 L 1028.2,311.0 L 1028.9,311.3 L 1029.7,311.6 L 1030.4,311.9 L 1031.2,312.2 L 1031.9,312.5 L 1032.7,312.8 L 1033.4,313.1 L 1034.2,313.5 L 1034.9,313.8 L 1035.7,314.1 L 1036.4,314.4 L 1037.2,314.7 L 1037.9,315.0 L 1038.7,315.3 L 1039.4,315.6 L 1040.2,316.0 L 1040.9,316.3 L 1041.7,316.6 L 1042.4,316.9 L 1043.2,317.2 L 1043.9,317.5 L 1044.7,317.8 L 1045.4,318.2 L 1046.2,318.5 L 1046.9,318.8 L 1047.7,319.1 L 1048.4,319.4 L 1049.2,319.7 L 1049.9,320.0 L 1050.7,320.3 L 1051.4,320.7 L 1052.2,321.0 L 1052.9,321.3 L 1053.7,321.6 L 1054.4,321.9 L 1055.2,322.2 L 1055.9,322.5 L 1056.7,322.9 L 1057.4,323.2 L 1058.2,323.5 L 1058.9,323.8 L 1059.7,324.1 L 1060.4,324.4 L 1061.2,324.7 L 1061.9,325.0 L 1062.7,325.4 L 1063.4,325.7 L 1064.2,326.0 L 1064.9,326.3 L 1065.7,326.6 L 1066.4,326.9 L 1067.2,327.2 L 1067.9,327.5 L 1068.7,327.9 L 1069.4,328.2 L 1070.0,328.4 L 1069.6,329.3 L 1069.0,329.1 L 1068.3,328.8 L 1067.5,328.5 L 1066.8,328.2 L 1066.0,327.8 L 1065.3,327.5 L 1064.5,327.2 L 1063.8,326.9 L 1063.0,326.6 L 1062.3,326.3 L 1061.5,326.0 L 1060.8,325.7 L 1060.0,325.3 L 1059.3,325.0 L 1058.5,324.7 L 1057.8,324.4 L 1057.0,324.1 L 1056.3,323.8 L 1055.5,323.5 L 1054.8,323.2 L 1054.0,322.8 L 1053.3,322.5 L 1052.5,322.2 L 1051.8,321.9 L 1051.0,321.6 L 1050.3,321.3 L 1049.5,321.0 L 1048.8,320.6 L 1048.0,320.3 L 1047.3,320.0 L 1046.5,319.7 L 1045.8,319.4 L 1045.0,319.1 L 1044.3,318.8 L 1043.5,318.5 L 1042.8,318.1 L 1042.0,317.8 L 1041.3,317.5 L 1040.5,317.2 L 1039.8,316.9 L 1039.0,316.6 L 1038.3,316.3 L 1037.5,315.9 L 1036.8,315.6 L 1036.0,315.3 L 1035.3,315.0 L 1034.5,314.7 L 1033.8,314.4 L 1033.0,314.1 L 1032.3,313.8 L 1031.5,313.4 L 1030.8,313.1 L 1030.0,312.8 L 1029.3,312.5 L 1028.5,312.2 L 1027.8,311.9 L 1027.0,311.6 L 1026.3,311.2 L 1025.5,310.9 L 1024.8,310.6 L 1024.0,310.3 L 1023.2,310.0 L 1022.5,309.7 L 1021.7,309.4 L 1021.0,309.1 L 1020.2,308.8 L 1019.5,308.5 L 1018.8,308.2 L 1018.0,307.9 L 1017.3,307.6 L 1016.5,307.3 L 1016.4,307.2 L 1015.8,306.9 L 1015.0,306.6 L 1014.3,306.3 L 1013.5,306.0 L 1012.8,305.7 L 1012.0,305.4 L 1011.3,305.1 L 1010.5,304.7 L 1009.8,304.4 L 1009.0,304.1 L 1008.9,304.1 L 1008.3,303.8 L 1007.5,303.5 L 1006.8,303.2 L 1006.0,302.9 L 1005.3,302.6 L 1004.5,302.2 L 1003.8,301.9 L 1003.0,301.6 L 1002.3,301.3 L 1001.5,301.0 L 1000.8,300.7 L 1000.0,300.4 L 999.3,300.0 L 998.5,299.7 L 997.8,299.4 L 997.0,299.1 L 996.3,298.8 L 995.5,298.5 L 994.8,298.2 L 994.0,297.9 L 993.3,297.5 L 992.5,297.2 L 991.8,296.9 L 991.0,296.6 L 990.3,296.3 L 989.5,296.0 L 988.8,295.7 L 988.0,295.4 L 987.3,295.0 L 986.5,294.7 L 985.8,294.4 L 985.0,294.1 L 984.3,293.8 L 983.5,293.5 L 982.8,293.2 L 982.0,292.8 L 981.3,292.5 L 980.5,292.2 L 979.8,291.9 L 979.0,291.6 L 978.3,291.3 L 977.5,291.0 L 976.8,290.7 L 976.0,290.4 L 975.3,290.1 L 974.5,289.8 L 973.8,289.4 L 973.0,289.1 L 972.3,288.8 L 971.5,288.5 L 970.8,288.2 L 970.0,287.9 L 969.3,287.6 L 968.5,287.3 L 967.8,287.0 L 967.0,286.6 L 966.3,286.3 L 965.5,286.0 L 964.8,285.7 L 964.0,285.4 L 963.3,285.1 L 962.5,284.8 L 961.8,284.5 L 961.0,284.1 L 960.3,283.8 L 959.5,283.5 L 958.8,283.2 L 958.0,282.9 L 957.3,282.6 L 956.5,282.3 L 955.8,281.9 L 955.0,281.6 L 954.3,281.3 L 953.5,281.0 L 952.8,280.7 L 952.0,280.4 L 951.3,280.1 L 950.5,279.7 L 949.8,279.4 L 949.1,279.1 L 948.9,279.1 L 948.3,278.8 L 947.6,278.5 L 946.8,278.2 L 946.1,277.8 L 945.3,277.5 L 945.2,277.4 L 944.6,277.2 L 943.8,276.9 L 943.1,276.6 L 942.3,276.3 L 941.6,276.0 L 940.8,275.6 L 940.1,275.3 L 939.3,275.0 L 938.6,274.7 L 937.8,274.4 L 937.7,274.3 L 937.1,274.1 L 936.3,273.8 L 935.6,273.5 L 934.8,273.1 L 934.1,272.8 L 933.9,272.8 L 933.3,272.5 L 932.6,272.2 L 931.8,271.9 L 931.1,271.6 L 931.5,270.7 Z" fill="#bae6fd" fill-opacity="0.92" stroke="#0369a1" stroke-width="1.3" stroke-linejoin="round"/>
+      <path class="fp-dotd" d="M 916.5,264.4 L 917.2,264.7 L 918.0,265.0 L 918.7,265.3 L 919.5,265.6 L 920.2,265.9 L 921.0,266.2 L 921.7,266.6 L 922.5,266.9 L 923.2,267.2 L 924.0,267.5 L 924.7,267.8 L 925.5,268.1 L 926.2,268.4 L 927.0,268.8 L 927.7,269.1 L 928.5,269.4 L 929.2,269.7 L 930.0,270.0 L 930.7,270.3 L 931.5,270.7 L 932.2,271.0 L 931.8,272.1 L 931.0,271.7 L 930.3,271.4 L 929.5,271.1 L 928.8,270.8 L 928.0,270.5 L 927.3,270.2 L 926.5,269.8 L 925.8,269.5 L 925.0,269.2 L 924.3,268.9 L 923.5,268.6 L 922.8,268.3 L 922.0,268.0 L 921.3,267.6 L 920.5,267.3 L 919.8,267.0 L 919.0,266.7 L 918.3,266.4 L 917.5,266.1 L 916.8,265.8 L 916.0,265.5 L 916.5,264.4 Z" fill="#bae6fd" fill-opacity="0.92" stroke="#0369a1" stroke-width="1.3" stroke-linejoin="round"/>
+      <text class="fp-dotd" x="965" y="330" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="700" font-family="ui-monospace, Menlo, monospace" transform="rotate(24 965 330)">LA Hwy 10</text>
+    </g>
+    <g transform="translate(1066, 214)">
+      <path d="M 0 -7 L 3.5 3 L 0 1 L -3.5 3 Z" fill="#475569"/>
+      <text x="0" y="12" text-anchor="middle" class="mono" font-size="7.5" font-weight="700" fill="#475569">N</text>
+    </g>
+
+    <g class="resolve-badge">
+      <line x1="914" y1="382" x2="1076" y2="382" stroke="#e2dfd6" stroke-width="1"/>
+      <rect x="914" y="394" width="10" height="10" rx="2" fill="#a3d8a3" stroke="#1b5e20" stroke-width="1"/>
+      <text x="930" y="403" class="mono" font-size="9.5" fill="#1f2833">T1 · 13.11 ac net</text>
+
+      <rect x="914" y="413" width="10" height="10" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+      <text x="930" y="422" class="mono" font-size="9.5" fill="#1f2833">A/B/C · 4.94–4.96 ac</text>
+
+      <rect x="914" y="432" width="10" height="10" rx="2" fill="#bae6fd" stroke="#0369a1" stroke-width="1"/>
+      <text x="930" y="441" class="mono" font-size="9.5" fill="#1f2833">DOTD 5-9/5-10 · 0.51 ac</text>
+
+      <rect x="914" y="451" width="10" height="10" rx="2" fill="#dcfce7" stroke="#2F7A2F" stroke-width="1"/>
+      <text x="930" y="460" class="mono" font-size="9.5" fill="#1f2833">1967 rem. · 2.47 ac</text>
+
+      <rect x="912" y="478" width="166" height="72" rx="7" fill="#f0fdf4" stroke="#2F7A2F" stroke-width="1.2"/>
+      <text x="995" y="497" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#2F7A2F">CLOSURE &amp; AUDIT</text>
+      <text x="995" y="514" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1f2833">0.16 ft · 1:31,112</text>
+      <text x="995" y="531" text-anchor="middle" class="mono" font-size="8.8" fill="#1b5e20">7 active · 15 superseded</text>
+      <text x="995" y="544" text-anchor="middle" class="mono" font-size="8.2" fill="#2F7A2F">Lots A/B/C: 0.000 m2 overlap</text>
+    </g>
+  </g>
+
+  <!-- Bottom progress bar -->
+  <line x1="28" y1="586" x2="1092" y2="586" stroke="#d8d5cc" stroke-width="1"/>
+  <g class="mono" font-size="9.8" font-weight="700">
+    <text x="28" y="605" fill="#2F7A2F" class="p1">01 · OCR SCAN</text>
+    <text x="240" y="605" fill="#64748b" class="p2">02 · EXTRACT CITATIONS</text>
+    <text x="515" y="605" fill="#64748b" class="p3">03 · LINK &amp; FLAG CONFLICTS</text>
+    <text x="845" y="605" fill="#64748b" class="p4">04 · RESOLVE FOOTPRINT</text>
+  </g>
+  <rect x="28" y="614" width="1064" height="5" rx="2.5" fill="#dfddd4"/>
+  <rect class="prog-bar" x="28" y="614" width="1064" height="5" rx="2.5" fill="url(#progGrad)"/>
+
+  <text x="28" y="641" class="sans" font-size="11" fill="#5a6572">Source: active &amp; archived parish parcels · St. Helena Parish, LA (FIPS 22091) · Animated SVG (loops every 12s)</text>
+  <image x="986" y="628" width="16" height="16" href="data:image/png;base64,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"/>
+  <text x="1092" y="641" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#2F7A2F">landstats.com</text>
+</svg>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+data/
+*.har
+*.pdf
+*.png
+*.webp
+*.json
+!docs/images/*.png
+!docs/images/*.webp

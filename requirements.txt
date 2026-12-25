@@ -1,0 +1,7 @@
+psycopg2-binary>=2.9
+shapely>=2.0
+pyproj>=3.6
+numpy>=1.26
+pillow>=10.0
+requests>=2.31
+pytest>=8.0
