@@ -181,6 +181,7 @@ Browse St. Helena Parish live at [portal.landstats.com/louisiana/st-helena](http
 
 | Path | Purpose |
 | --- | --- |
+| `sthelena_parcels_22091.parquet` | Published St. Helena Parish parcel layer (9,879 valid MultiPolygons, 2026 STAX roll attributes, GeoParquet 1.1.0 / ZSTD, 5.4 MiB) |
 | `src/supplement_handlers/state/la_sthelena_ocr.py` | Tiled OCR pipeline for scanned deeds, plats, and survey sheets |
 | `src/sthelena_plss/sthelena_cogo.py` | COGO traverse parser, Bowditch adjustment, SONRIS anchoring, queue claim/submit CLI, and overlap reconciliation |
 | `src/sthelena_plss/sthelena_grid_fit.py` | Grid-fit, regularization, bowtie untwisting, despiking, and chronological carve/supersede engine |
